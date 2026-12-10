@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exposé Scolaire — BRISER LE SILENCE : DIRE NON AUX DROGUES</title>
+
+  <!-- Google Fonts: Oswald (Bold Uppercase Condensed Display) & Plus Jakarta Sans (Clean Editorial Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              alabaster: '#F7F6F2',
+              obsidian: '#121212',
+              taupe: {
+                600: '#6E5E50',
+                500: '#8C7A6B',
+                400: '#A69586',
+                200: '#D8CFC6',
+                100: '#EFECE6',
+              },
+              borderline: '#D8D5CD'
+            },
+            fontFamily: {
+              display: ['"Oswald"', 'Impact', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-alabaster: #F7F6F2;
+      --ink-obsidian: #121212;
+      --surface-white: #FFFFFF;
+      --accent-taupe: #8C7A6B;
+      --accent-taupe-dark: #6E5E50;
+      --border-crisp: #D8D5CD;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    html.classroom-mode {
+      font-size: 19px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-alabaster);
+      color: var(--ink-obsidian);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .font-display {
+      font-family: 'Oswald', 'Arial Narrow', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Architectural 1px Borders & Offset Shadows */
+    .editorial-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-crisp);
+      box-shadow: 6px 6px 0px rgba(18, 18, 18, 0.9);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .editorial-card-soft {
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-crisp);
+      box-shadow: 4px 4px 0px var(--accent-taupe);
+    }
+
+    .editorial-hero-bg {
+      background-color: var(--surface-white);
+      background-image:
+        radial-gradient(circle at 88% 15%, rgba(140, 122, 107, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 10% 90%, rgba(18, 18, 18, 0.05) 0%, transparent 40%);
+    }
+
+    /* Subtle Reveal Animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-section.reveal-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Tabs & Pills */
+    .axis-tab-btn {
+      transition: all 0.2s ease;
+    }
+
+    .axis-tab-btn.active {
+      background-color: var(--ink-obsidian);
+      color: var(--surface-white);
+      border-color: var(--ink-obsidian);
+    }
+
+    /* Print Styles */
+    @media print {
+      #top-navbar,
+      #customize-modal,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      section, header {
+        break-inside: avoid;
+      }
+      .editorial-card,
+      .editorial-card-soft {
+        box-shadow: none !important;
+        border: 1px solid #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#8C7A6B]/30 selection:text-[#121212]">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <nav id="top-navbar" class="sticky top-0 z-40 bg-[#121212]/95 backdrop-blur-md text-[#F7F6F2] border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Brand / Monograph Badge -->
+      <a href="#page-de-garde" class="flex items-center gap-3 min-w-0 group">
+        <span class="w-9 h-9 rounded-lg bg-[#FFFFFF] text-[#121212] font-display font-bold text-lg flex items-center justify-center shrink-0">
+          00
+        </span>
+        <div class="min-w-0">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-[#A69586] font-semibold truncate">
+            Sensibilisation &amp; Prévention
+          </p>
+          <p id="nav-project-title" class="font-display text-sm sm:text-base uppercase tracking-wide text-[#FFFFFF] truncate max-w-[170px] sm:max-w-[260px]">
+            BRISER LE SILENCE
+          </p>
+        </div>
+      </a>
+
+      <!-- Desktop Section Links -->
+      <div class="hidden lg:flex items-center gap-1 text-xs font-semibold uppercase tracking-wider">
+        <a href="#page-de-garde" class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors">Page de Garde</a>
+        <a href="#introduction" class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors">Introduction</a>
+        <a href="#les-5-axes" class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors">Les 5 Axes</a>
+        <a href="#ateliers-interactifs" class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors">Ateliers Interactifs</a>
+        <a href="#bilan-debat" class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors">Bilan &amp; Débat</a>
+      </div>
+
+      <!-- Controls: Mode Classe, Imprimer, Personnaliser -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-classroom-mode" type="button" title="Agrandir le texte pour la projection en classe"
+          class="px-3 py-2 rounded-lg text-xs font-semibold border border-white/25 bg-[#1E1E1E] text-[#F7F6F2] hover:border-[#8C7A6B] transition-all flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#A69586]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span class="hidden sm:inline" id="classroom-mode-label">Mode Classe</span>
+        </button>
+
+        <button id="btn-print" type="button" title="Imprimer ou enregistrer en PDF"
+          class="px-3 py-2 rounded-lg text-xs font-semibold border border-white/25 bg-[#1E1E1E] text-[#F7F6F2] hover:border-[#8C7A6B] transition-all flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#A69586]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="hidden md:inline">Imprimer</span>
+        </button>
+
+        <button id="btn-open-customize" type="button"
+          class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#FFFFFF] text-[#121212] hover:bg-[#8C7A6B] hover:text-[#FFFFFF] transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Personnaliser</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- 2. COVER PAGE ("PAGE DE GARDE") — MOROCCAN CURRICULUM & MONOCHROME    -->
+  <!-- ===================================================================== -->
+  <header id="page-de-garde" class="py-8 sm:py-14 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto rounded-2xl editorial-hero-bg editorial-card overflow-hidden">
+      
+      <!-- Official Moroccan Institutional Header -->
+      <div class="bg-[#121212] text-[#F7F6F2] px-5 sm:px-10 py-5 border-b border-[#121212] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-3.5">
+          <!-- Moroccan Geometric 5-Pointed Star Emblem SVG -->
+          <div class="w-11 h-11 rounded-xl border border-[#8C7A6B] bg-[#1D1D1D] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#FFFFFF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#A69586] font-bold">Royaume du Maroc</p>
+            <p class="text-xs sm:text-sm font-semibold text-[#FFFFFF]">Ministère de l'Éducation Nationale, du Préscolaire et des Sports</p>
+            <p id="display-school" class="text-xs text-[#D8CFC6] mt-0.5">Lycée Qualifiant / Collège Ibn Battouta — Tanger</p>
+          </div>
+        </div>
+
+        <div class="px-4 py-2 rounded-xl border border-white/20 bg-[#1D1D1D] text-center shrink-0">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-[#A69586]">Année Scolaire</p>
+          <p id="display-year" class="font-display text-base font-bold text-[#FFFFFF]">2026–2027</p>
+        </div>
+      </div>
+
+      <!-- Editorial Split Hero Banner -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Left 8 Cols: Exact Presentation Titles & Editable Metadata -->
+        <div class="lg:col-span-8 p-6 sm:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#D8D5CD]">
+          <div>
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#121212] text-[#FFFFFF] text-xs font-bold uppercase tracking-[0.18em] mb-6">
+              <span class="w-2 h-2 rounded-full bg-[#8C7A6B]"></span>
+              <span>SENSIBILISATION ET PRÉVENTION DES ADDICTIONS</span>
+            </div>
+
+            <h1 id="display-title" class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase text-[#121212] leading-[0.98] tracking-tight">
+              BRISER LE SILENCE
+            </h1>
+            <p id="display-subtitle" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-[#8C7A6B] mt-2 tracking-tight">
+              DIRE NON AUX DROGUES
+            </p>
+
+            <p class="mt-6 text-base sm:text-lg text-[#333333] max-w-2xl leading-relaxed">
+              Projet éducatif et citoyen : analyser le piège neurobiologique de la dépendance, mesurer les risques vitaux sur la santé et l'avenir, et affirmer le courage de demander de l'aide.
+            </p>
+          </div>
+
+          <!-- Editable Metadata Grid -->
+          <div class="mt-10 pt-8 border-t border-[#D8D5CD] grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#6E5E50] font-bold">Élève(s)</p>
+              <p id="display-student" class="text-sm sm:text-base font-bold text-[#121212] mt-1">Salma El Amrani &amp; Youssef Bennani</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#6E5E50] font-bold">Professeur(e)</p>
+              <p id="display-teacher" class="text-sm sm:text-base font-bold text-[#121212] mt-1">Prof. Nadia Chraïbi</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#6E5E50] font-bold">Classe / Niveau</p>
+              <p id="display-class" class="text-sm sm:text-base font-bold text-[#121212] mt-1">3ème Année Collège / Tronc Commun</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#6E5E50] font-bold">Matière</p>
+              <p class="text-sm sm:text-base font-bold text-[#121212] mt-1">Français / Éducation à la Santé</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Editorial Monochrome Silhouette Illustration -->
+        <div class="lg:col-span-4 bg-[#EFECE6] p-6 sm:p-8 flex flex-col justify-between items-center text-center">
+          <div class="w-full flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.18em] text-[#6E5E50]">
+            <span>Monographie N° 01</span>
+            <span>5 Axes Clés</span>
+          </div>
+
+          <!-- Custom Editorial SVG Silhouette Artwork (Echoing Motion-Blur & Standing Firm) -->
+          <div class="my-6 w-full max-w-[240px] aspect-[3/4] rounded-2xl bg-[#FFFFFF] border border-[#D8D5CD] p-5 flex flex-col items-center justify-between">
+            <svg viewBox="0 0 200 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration éditoriale monochrome d'une silhouette affirmant son refus">
+              <!-- Motion-blur shadow silhouettes -->
+              <g opacity="0.14">
+                <circle cx="58" cy="54" r="16" fill="#121212" />
+                <path d="M36 168 L42 92 C42 82 74 82 74 92 L80 168 Z" fill="#121212" />
+              </g>
+              <g opacity="0.26">
+                <circle cx="142" cy="54" r="16" fill="#8C7A6B" />
+                <path d="M120 168 L126 92 C126 82 158 82 158 92 L164 168 Z" fill="#8C7A6B" />
+              </g>
+              <!-- Central Focused Silhouette -->
+              <circle cx="100" cy="50" r="17" fill="#121212" />
+              <path d="M75 170 L82 90 C82 79 118 79 118 90 L125 170 Z" fill="#121212" />
+              <!-- Ground Horizon -->
+              <line x1="20" y1="170" x2="180" y2="170" stroke="#121212" stroke-width="2" />
+              <!-- Soundwave Breaking Silence -->
+              <path d="M48 194 Q74 182 100 194 T152 194" stroke="#8C7A6B" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+            <div class="pt-2 border-t border-[#D8D5CD] w-full">
+              <p class="font-display text-xs uppercase tracking-[0.18em] text-[#121212]">Lucidité • Liberté • Courage</p>
+            </div>
+          </div>
+
+          <a href="#introduction" class="w-full py-3.5 px-5 rounded-xl bg-[#121212] hover:bg-[#8C7A6B] text-[#FFFFFF] font-display uppercase tracking-widest text-sm transition-colors flex items-center justify-center gap-2 no-print">
+            <span>Commencer l'Exposé</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTRODUCTION & PROBLÉMATIQUE                                       -->
+  <!-- ===================================================================== -->
+  <section id="introduction" class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto reveal-section">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left 7 Cols: Context & Thesis -->
+      <div class="lg:col-span-7 space-y-5 text-[#222222] text-base sm:text-[17px]">
+        <span class="inline-block px-3 py-1 rounded-md border border-[#121212] text-xs font-bold uppercase tracking-[0.18em]">
+          Introduction &amp; Problématique
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-[#121212] leading-tight">
+          Briser le Tabou pour Protéger la Jeunesse
+        </h2>
+
+        <p>
+          La prévention des addictions en milieu scolaire est un enjeu majeur de santé publique et d'éducation citoyenne. À l'adolescence, la curiosité, le besoin d'appartenance ou le stress peuvent conduire certains jeunes à banaliser des substances aux conséquences pourtant redoutables.
+        </p>
+
+        <p>
+          Dans le cadre du programme scolaire marocain (<strong>Français</strong> : argumentation, débat citoyen et sensibilisation ; <strong>Éducation à la Santé / SVT</strong> : fonctionnement du système nerveux), briser le silence permet de remplacer la peur et la désinformation par la connaissance scientifique et la solidarité.
+        </p>
+
+        <!-- Thesis Statement / Problématique -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-[#121212] text-[#F7F6F2] border-l-4 border-[#8C7A6B] editorial-card-soft">
+          <p class="text-xs uppercase tracking-[0.22em] text-[#A69586] font-bold mb-2">Problématique de l'Exposé</p>
+          <p class="text-lg sm:text-xl font-medium text-[#FFFFFF] leading-relaxed">
+            « Comment la drogue enferme-t-elle le cerveau et la vie d'un jeune dans le piège de la dépendance, et comment la prévention, le refus affirmé et la demande d'aide permettent-ils de briser le silence ? »
+          </p>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: 5-Axis Roadmap Preview -->
+      <div class="lg:col-span-5 rounded-2xl p-6 sm:p-7 editorial-card">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#D8D5CD]">
+          <h3 class="font-display text-xl uppercase font-bold text-[#121212]">Plan en 5 Axes</h3>
+          <span class="text-xs font-bold text-[#6E5E50] uppercase tracking-wider">Cliquez pour accéder</span>
+        </div>
+
+        <div class="space-y-2.5">
+          <button type="button" data-jump-axis="0" class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group">
+            <span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">01</span>
+            <div>
+              <p class="font-display text-sm uppercase font-bold tracking-wide">1. LE PIÈGE DE LA DÉPENDANCE</p>
+              <p class="text-xs opacity-75">Dopamine, accoutumance rapide, perte de contrôle</p>
+            </div>
+          </button>
+
+          <button type="button" data-jump-axis="1" class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group">
+            <span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">02</span>
+            <div>
+              <p class="font-display text-sm uppercase font-bold tracking-wide">2. RISQUES POUR LA SANTÉ</p>
+              <p class="text-xs opacity-75">Cœur, cerveau, anxiété, dépression, surdose</p>
+            </div>
+          </button>
+
+          <button type="button" data-jump-axis="2" class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group">
+            <span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">03</span>
+            <div>
+              <p class="font-display text-sm uppercase font-bold tracking-wide">3. IMPACT SUR LA VIE</p>
+              <p class="text-xs opacity-75">Isolement, échec scolaire, problèmes juridiques</p>
+            </div>
+          </button>
+
+          <button type="button" data-jump-axis="3" class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group">
+            <span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">04</span>
+            <div>
+              <p class="font-display text-sm uppercase font-bold tracking-wide">4. PRÉVENTION ET REFUS</p>
+              <p class="text-xs opacity-75">Dire non, entourage positif, sport et loisirs sains</p>
+            </div>
+          </button>
+
+          <button type="button" data-jump-axis="4" class="jump-axis-btn w-full text-left p-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#121212] hover:text-[#FFFFFF] border border-[#D8D5CD] transition-all flex items-center gap-3.5 group">
+            <span class="font-display text-lg font-bold text-[#8C7A6B] group-hover:text-[#D8CFC6] w-7">05</span>
+            <div>
+              <p class="font-display text-sm uppercase font-bold tracking-wide">5. SE FAIRE AIDER</p>
+              <p class="text-xs opacity-75">Demander de l'aide est un acte de courage</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. INTERACTIVE 5-AXIS PRESENTATION EXPLORER ("LES 5 AXES DU PROJET")  -->
+  <!-- ===================================================================== -->
+  <section id="les-5-axes" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#EFECE6] border-y border-[#D8D5CD] reveal-section">
+    <div class="max-w-6xl mx-auto">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-md bg-[#121212] text-[#FFFFFF] text-xs font-bold uppercase tracking-[0.18em] mb-2">
+            Explorateur Interactif des Diapositives
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-[#121212]">
+            Les 5 Axes du Projet
+          </h2>
+          <p class="text-[#333333] mt-2 max-w-2xl text-base sm:text-lg">
+            Utilisez les onglets, les boutons <strong>Précédent / Suivant</strong> ou les <strong>flèches du clavier (← →)</strong> pour parcourir chaque axe, ou consultez la synthèse intégrale ci-dessous.
+          </p>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="flex items-center gap-2 no-print">
+          <button id="btn-prev-axis" type="button" class="px-4 py-2.5 rounded-xl border border-[#121212] bg-[#FFFFFF] hover:bg-[#121212] hover:text-[#FFFFFF] text-xs font-bold uppercase tracking-wider transition-colors">
+            ← Précédent
+          </button>
+          <span id="axis-counter" class="px-3 py-2 text-xs font-bold uppercase tracking-widest text-[#6E5E50]">
+            01 / 05
+          </span>
+          <button id="btn-next-axis" type="button" class="px-4 py-2.5 rounded-xl border border-[#121212] bg-[#121212] text-[#FFFFFF] hover:bg-[#8C7A6B] hover:border-[#8C7A6B] text-xs font-bold uppercase tracking-wider transition-colors">
+            Suivant →
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs 01 to 05 -->
+      <div id="axis-tabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6 no-print">
+        <button type="button" data-axis="0" class="axis-tab-btn active p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left">
+          <span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 01</span>
+          <span class="font-display text-sm uppercase font-bold">Dépendance</span>
+        </button>
+        <button type="button" data-axis="1" class="axis-tab-btn p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left hover:border-[#121212]">
+          <span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 02</span>
+          <span class="font-display text-sm uppercase font-bold">Santé</span>
+        </button>
+        <button type="button" data-axis="2" class="axis-tab-btn p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left hover:border-[#121212]">
+          <span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 03</span>
+          <span class="font-display text-sm uppercase font-bold">Impact Vie</span>
+        </button>
+        <button type="button" data-axis="3" class="axis-tab-btn p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left hover:border-[#121212]">
+          <span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 04</span>
+          <span class="font-display text-sm uppercase font-bold">Prévention</span>
+        </button>
+        <button type="button" data-axis="4" class="axis-tab-btn col-span-2 sm:col-span-1 p-3.5 rounded-xl border border-[#D8D5CD] bg-[#FFFFFF] text-[#121212] text-left hover:border-[#121212]">
+          <span class="block text-[10px] uppercase tracking-widest opacity-75">Axe 05</span>
+          <span class="font-display text-sm uppercase font-bold">Se Faire Aider</span>
+        </button>
+      </div>
+
+      <!-- Featured Interactive Slide Stage -->
+      <div class="rounded-2xl editorial-card overflow-hidden mb-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          
+          <!-- Left 5 Cols: Monochrome Editorial SVG Visual -->
+          <div class="lg:col-span-5 bg-[#121212] text-[#F7F6F2] p-7 sm:p-10 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="stage-num" class="font-display text-5xl sm:text-6xl font-bold text-[#8C7A6B]">01</span>
+              <span id="stage-badge" class="px-3 py-1 rounded-md border border-white/20 text-[11px] uppercase tracking-widest text-[#D8CFC6]">
+                Mécanisme Neurobiologique
+              </span>
+            </div>
+
+            <div id="stage-svg" class="my-8 flex items-center justify-center">
+              <!-- Dynamic Monochrome SVG Illustration -->
+            </div>
+
+            <div class="pt-4 border-t border-white/15">
+              <p id="stage-motto" class="font-display uppercase tracking-wider text-sm sm:text-base text-[#FFFFFF]">
+                « Ce qui commence comme un choix devient rapidement une chaîne invisible. »
+              </p>
+            </div>
+          </div>
+
+          <!-- Right 7 Cols: Exact Bullet Points + Pedagogical Explanation -->
+          <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+            <div>
+              <h3 id="stage-title" class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#121212]">
+                1. LE PIÈGE DE LA DÉPENDANCE
+              </h3>
+              <p id="stage-explanation" class="mt-3 text-base text-[#333333] leading-relaxed">
+                L'addiction n'est pas un simple manque de volonté : c'est un détournement biologique du circuit de la récompense dans le cerveau.
+              </p>
+
+              <!-- Exact PPTX Bullet Points -->
+              <ul id="stage-bullets" class="mt-6 space-y-3">
+                <!-- Populated dynamically by JS -->
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-xs sm:text-sm text-[#121212]">
+              <strong class="uppercase tracking-wider text-[#6E5E50]">Synthèse pédagogique :</strong>
+              <span id="stage-pedagogy"> La compréhension scientifique de ce mécanisme aide les élèves à déconstruire l'illusion de contrôle face aux drogues.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Complete Overview Grid (All 5 Axes Always Visible & Printable with Exact PPTX Text) -->
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="font-display text-2xl uppercase font-bold text-[#121212]">Vue d'Ensemble Intégrale (Les 5 Sections)</h3>
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#6E5E50]">Texte intégral de la présentation</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Section 1 -->
+        <article class="bg-[#FFFFFF] rounded-2xl p-6 border border-[#D8D5CD] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display text-2xl font-bold text-[#8C7A6B]">01</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#6E5E50]">Cerveau &amp; Dopamine</span>
+            </div>
+            <h4 class="font-display text-xl font-bold uppercase text-[#121212] mb-4">1. LE PIÈGE DE LA DÉPENDANCE</h4>
+            <ul class="space-y-2.5 text-sm sm:text-base text-[#222222] font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Dérèglement du cerveau (dopamine)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Accoutumance rapide</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Perte de contrôle progressive</span></li>
+            </ul>
+          </div>
+          <p class="mt-5 pt-3 border-t border-[#D8D5CD] text-xs text-[#6E5E50]">
+            Le circuit de la récompense est saturé artificiellement.
+          </p>
+        </article>
+
+        <!-- Section 2 -->
+        <article class="bg-[#FFFFFF] rounded-2xl p-6 border border-[#D8D5CD] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display text-2xl font-bold text-[#8C7A6B]">02</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#6E5E50]">Dangers Vitaux</span>
+            </div>
+            <h4 class="font-display text-xl font-bold uppercase text-[#121212] mb-4">2. RISQUES POUR LA SANTÉ</h4>
+            <ul class="space-y-2.5 text-sm sm:text-base text-[#222222] font-semibold">
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>TROUBLES CARDIAQUES ET LÉSIONS CÉRÉBRALES</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>ANXIÉTÉ, DÉPRESSION, PARANOÏA</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>RISQUE DE SURDOSE</span></li>
+            </ul>
+          </div>
+          <p class="mt-5 pt-3 border-t border-[#D8D5CD] text-xs text-[#6E5E50]">
+            Atteintes graves et parfois irréversibles à l'organisme.
+          </p>
+        </article>
+
+        <!-- Section 3 -->
+        <article class="bg-[#FFFFFF] rounded-2xl p-6 border border-[#D8D5CD] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display text-2xl font-bold text-[#8C7A6B]">03</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#6E5E50]">Vie Sociale &amp; Études</span>
+            </div>
+            <h4 class="font-display text-xl font-bold uppercase text-[#121212] mb-4">3. IMPACT SUR LA VIE</h4>
+            <ul class="space-y-2.5 text-sm sm:text-base text-[#222222] font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Isolement familial et social</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Échec scolaire ou professionnel</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Problèmes financiers et juridiques</span></li>
+            </ul>
+          </div>
+          <p class="mt-5 pt-3 border-t border-[#D8D5CD] text-xs text-[#6E5E50]">
+            Rupture des liens humains et compromission de l'avenir.
+          </p>
+        </article>
+
+        <!-- Section 4 -->
+        <article class="bg-[#FFFFFF] rounded-2xl p-6 border border-[#D8D5CD] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display text-2xl font-bold text-[#8C7A6B]">04</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#6E5E50]">Protection &amp; Choix</span>
+            </div>
+            <h4 class="font-display text-xl font-bold uppercase text-[#121212] mb-4">4. PRÉVENTION ET REFUS</h4>
+            <ul class="space-y-2.5 text-sm sm:text-base text-[#222222] font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Savoir dire non face à la pression</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>S'entourer de personnes positives</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Pratiquer sport, art ou loisirs sains</span></li>
+            </ul>
+          </div>
+          <p class="mt-5 pt-3 border-t border-[#D8D5CD] text-xs text-[#6E5E50]">
+            L'affirmation de soi et les activités saines comme remparts.
+          </p>
+        </article>
+
+        <!-- Section 5 (Highlighted Motto Banner Card) -->
+        <article class="md:col-span-2 lg:col-span-2 bg-[#121212] text-[#F7F6F2] rounded-2xl p-6 sm:p-8 border border-[#121212] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display text-2xl font-bold text-[#8C7A6B]">05</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#A69586]">Écoute &amp; Solidarité</span>
+            </div>
+            <h4 class="font-display text-2xl font-bold uppercase text-[#FFFFFF] mb-4">5. SE FAIRE AIDER</h4>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base text-[#D8CFC6]">
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Parler à un proche ou un médecin</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-[#8C7A6B] font-bold">•</span><span>Contacter un centre d'écoute anonyme</span></li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/15">
+            <p class="font-display text-lg sm:text-2xl uppercase tracking-wider text-[#FFFFFF] font-bold">
+              DEMANDER DE L'AIDE EST UN ACTE DE COURAGE
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. INTERACTIVE PEDAGOGICAL SIMULATORS ("ATELIERS INTERACTIFS")        -->
+  <!-- ===================================================================== -->
+  <section id="ateliers-interactifs" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto space-y-14 reveal-section">
+    
+    <div>
+      <span class="inline-block px-3 py-1 rounded-md border border-[#121212] text-xs font-bold uppercase tracking-[0.18em] mb-2">
+        Laboratoire Pédagogique
+      </span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-[#121212]">
+        Ateliers Interactifs
+      </h2>
+      <p class="text-[#333333] mt-2 max-w-2xl text-base sm:text-lg">
+        Expérimentez concrètement les mécanismes étudiés dans les axes 1 à 4 à travers trois simulateurs interactifs.
+      </p>
+    </div>
+
+    <!-- ATELIER 1 (Axe 1): Cycle de la Dopamine & Accoutumance -->
+    <div class="rounded-2xl p-6 sm:p-9 editorial-card">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#D8D5CD]">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#6E5E50]">Atelier 1 • Axe 1 (Le Piège de la Dépendance)</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-[#121212] mt-1">
+            Cycle de la Dopamine &amp; Accoutumance
+          </h3>
+        </div>
+
+        <div id="dopamine-steps" class="flex flex-wrap gap-2">
+          <button type="button" data-step="0" class="dopamine-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#121212] text-[#FFFFFF]">
+            1. Prise initiale
+          </button>
+          <button type="button" data-step="1" class="dopamine-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]">
+            2. Pic artificiel de dopamine
+          </button>
+          <button type="button" data-step="2" class="dopamine-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]">
+            3. Accoutumance rapide
+          </button>
+          <button type="button" data-step="3" class="dopamine-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]">
+            4. Perte de contrôle progressive
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span id="dopamine-tag" class="inline-block px-3 py-1 rounded-md bg-[#EFECE6] text-[#6E5E50] text-xs font-bold uppercase">
+            Phase 1 / 4 • Illusion de liberté
+          </span>
+          <h4 id="dopamine-title" class="font-display text-2xl uppercase font-bold text-[#121212]">
+            1. Prise initiale : l'illusion du « juste une fois »
+          </h4>
+          <p id="dopamine-desc" class="text-sm sm:text-base text-[#333333] leading-relaxed">
+            La consommation débute souvent par curiosité ou sous l'influence d'un groupe. L'individu pense garder le contrôle total sur ses choix, ignorant la réaction chimique immédiate déclenchée dans son cerveau.
+          </p>
+        </div>
+
+        <!-- Visual Gauges -->
+        <div class="lg:col-span-5 bg-[#F7F6F2] p-5 rounded-xl border border-[#D8D5CD] space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-bold uppercase mb-1">
+              <span>Dérèglement de la dopamine</span>
+              <span id="gauge-dopamine-val">35%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-[#D8D5CD] overflow-hidden">
+              <div id="gauge-dopamine" class="h-full bg-[#8C7A6B] transition-all duration-300" style="width: 35%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold uppercase mb-1">
+              <span>Accoutumance (besoin de dose)</span>
+              <span id="gauge-tolerance-val">20%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-[#D8D5CD] overflow-hidden">
+              <div id="gauge-tolerance" class="h-full bg-[#6E5E50] transition-all duration-300" style="width: 20%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold uppercase mb-1">
+              <span>Contrôle personnel réel</span>
+              <span id="gauge-control-val">75%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-[#D8D5CD] overflow-hidden">
+              <div id="gauge-control" class="h-full bg-[#121212] transition-all duration-300" style="width: 75%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATELIER 2 (Axes 2 & 3) + ATELIER 3 (Axe 4) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- ATELIER 2: Interactive Impact Explorer (Santé vs Vie Sociale) -->
+      <div class="lg:col-span-5 bg-[#121212] text-[#F7F6F2] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#A69586]">Atelier 2 • Axes 2 &amp; 3</span>
+          <h3 class="font-display text-2xl uppercase font-bold text-[#FFFFFF] mt-1 mb-4">
+            Explorateur d'Impact
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2 mb-6">
+            <button type="button" data-impact="sante" class="impact-btn py-2.5 px-3 rounded-lg bg-[#FFFFFF] text-[#121212] text-xs font-bold uppercase tracking-wider text-center transition-colors">
+              Santé Physique &amp; Mentale
+            </button>
+            <button type="button" data-impact="vie" class="impact-btn py-2.5 px-3 rounded-lg bg-[#1F1F1F] text-[#D8CFC6] border border-white/20 text-xs font-bold uppercase tracking-wider text-center transition-colors">
+              Vie Sociale &amp; Scolaire
+            </button>
+          </div>
+
+          <div id="impact-cards-container" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <p class="mt-5 pt-3 border-t border-white/15 text-xs text-[#A69586]">
+          Basculez entre les deux volets pour comparer les atteintes biologiques et sociales.
+        </p>
+      </div>
+
+      <!-- ATELIER 3: Savoir Dire Non Face à la Pression -->
+      <div class="lg:col-span-7 rounded-2xl p-6 sm:p-8 editorial-card flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#6E5E50]">Atelier 3 • Axe 4 (Prévention et Refus)</span>
+          <h3 class="font-display text-2xl uppercase font-bold text-[#121212] mt-1 mb-2">
+            Savoir Dire Non Face à la Pression
+          </h3>
+          <p class="text-sm text-[#333333] mb-5">
+            Sélectionnez une situation de pression sociale pour tester une réponse calme, ferme et assertive :
+          </p>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <button type="button" data-scenario="0" class="scenario-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#121212] text-[#FFFFFF]">
+              « Essaie juste une fois, ça ne fait rien »
+            </button>
+            <button type="button" data-scenario="1" class="scenario-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]">
+              « Tout le monde le fait ici ! »
+            </button>
+            <button type="button" data-scenario="2" class="scenario-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-[#F7F6F2] text-[#121212] border border-[#D8D5CD]">
+              « Ça va t'aider à oublier tes problèmes »
+            </button>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#6E5E50]">
+              Stratégie de manipulation : <span id="scenario-trap" class="text-[#121212]">Minimisation du risque</span>
+            </p>
+            <blockquote id="scenario-reply" class="font-display text-lg sm:text-xl uppercase text-[#121212] leading-snug">
+              « Non merci, je sais exactement ce que je veux pour ma santé et je n'ai besoin d'aucune substance. »
+            </blockquote>
+            <p id="scenario-action" class="text-xs sm:text-sm text-[#333333] pt-2 border-t border-[#D8D5CD]">
+              <strong>Réflexe protecteur :</strong> Maintenir un contact visuel assuré, dire « non » sans hésiter et rejoindre un entourage positif.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-[#6E5E50]">
+          <span class="px-3 py-1 rounded-md bg-[#EFECE6] text-[#121212]">• Savoir dire non face à la pression</span>
+          <span class="px-3 py-1 rounded-md bg-[#EFECE6] text-[#121212]">• S'entourer de personnes positives</span>
+          <span class="px-3 py-1 rounded-md bg-[#EFECE6] text-[#121212]">• Pratiquer sport, art ou loisirs sains</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. BILAN, CONCLUSION & DÉBAT EN CLASSE                                -->
+  <!-- ===================================================================== -->
+  <section id="bilan-debat" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto space-y-14 reveal-section">
+    
+    <!-- Réflexion Personnelle -->
+    <div class="rounded-2xl p-7 sm:p-10 editorial-card">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6E5E50]">Réflexion Personnelle</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-[#121212] mt-1 mb-4">
+        Ce que Cet Exposé Nous Apprend
+      </h2>
+      <div class="space-y-4 text-[#222222] text-base sm:text-[17px] leading-relaxed">
+        <p>
+          Préparer ce projet autour du thème <strong>« BRISER LE SILENCE : DIRE NON AUX DROGUES »</strong> nous a permis de comprendre que la lutte contre les addictions commence par la lucidité et le dialogue. Face au dérèglement de la dopamine et aux risques graves pour la santé physique et mentale, l'information est notre meilleure alliée.
+        </p>
+        <p>
+          En tant qu'élèves, nous avons un rôle essentiel à jouer : refuser la pression du groupe, valoriser le sport, l'art et les loisirs sains, et soutenir tout camarade qui traverse une période difficile afin qu'il n'ait jamais peur de parler.
+        </p>
+      </div>
+    </div>
+
+    <!-- Conclusion & Moroccan Youth Support Guidance -->
+    <div>
+      <span class="inline-block px-3 py-1 rounded-md bg-[#121212] text-[#FFFFFF] text-xs font-bold uppercase tracking-[0.18em] mb-2">
+        Synthèse &amp; Ressources au Maroc
+      </span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-[#121212] mb-5">
+        Conclusion
+      </h2>
+      <div class="bg-[#121212] text-[#F7F6F2] rounded-2xl p-7 sm:p-10 editorial-card-soft space-y-6">
+        <p class="text-base sm:text-lg leading-relaxed">
+          Des mécanismes du <strong>piège de la dépendance</strong> aux <strong>risques vitaux pour la santé</strong> et aux <strong>conséquences sur la vie familiale, scolaire et juridique</strong>, la drogue prive l'individu de sa liberté. Pourtant, la prévention, l'entourage positif et les activités saines offrent un chemin solide vers l'épanouissement.
+        </p>
+
+        <!-- Highlighted Motto Banner -->
+        <div class="p-5 sm:p-6 rounded-xl bg-[#1E1E1E] border-l-4 border-[#8C7A6B]">
+          <p class="font-display text-xl sm:text-3xl font-bold uppercase tracking-wide text-[#FFFFFF]">
+            DEMANDER DE L'AIDE EST UN ACTE DE COURAGE
+          </p>
+        </div>
+
+        <!-- Moroccan Youth Support Guidance -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-sm">
+          <div class="p-4 rounded-xl bg-[#1A1A1A] border border-white/15">
+            <p class="font-display uppercase text-[#A69586] font-bold mb-1">1. Médecin &amp; Écoute Scolaire</p>
+            <p class="text-[#D8CFC6] text-xs leading-relaxed">Les cellules d'écoute et la médecine scolaire au sein des établissements marocains accueillent et orientent les élèves en toute confidentialité.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#1A1A1A] border border-white/15">
+            <p class="font-display uppercase text-[#A69586] font-bold mb-1">2. Écoute Familiale</p>
+            <p class="text-[#D8CFC6] text-xs leading-relaxed">Parler à un parent, un proche de confiance ou un enseignant permet de rompre l'isolement dès les premiers signes de difficulté.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#1A1A1A] border border-white/15">
+            <p class="font-display uppercase text-[#A69586] font-bold mb-1">3. Centres d'Addictologie</p>
+            <p class="text-[#D8CFC6] text-xs leading-relaxed">Les centres d'addictologie du Ministère de la Santé au Maroc proposent un accompagnement gratuit, anonyme et bienveillant.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Classroom Discussion & Live Questions Board -->
+    <div class="space-y-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#6E5E50]">Soutenance Orale &amp; Échanges</span>
+        <h3 class="font-display text-3xl font-bold uppercase text-[#121212] mt-1">
+          Questions de Débat en Classe
+        </h3>
+        <p class="text-sm sm:text-base text-[#333333] mt-1">
+          Cliquez sur chaque question pour afficher une piste de réponse modèle pour votre présentation orale.
+        </p>
+      </div>
+
+      <!-- 3 Expandable Discussion Questions -->
+      <div class="space-y-3.5">
+        <div class="bg-[#FFFFFF] rounded-xl border border-[#D8D5CD] overflow-hidden">
+          <button type="button" class="debate-toggle w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[#F7F6F2] transition-colors">
+            <div class="flex items-center gap-3.5">
+              <span class="font-display text-lg font-bold text-[#8C7A6B]">Q1</span>
+              <p class="font-bold text-[#121212] text-sm sm:text-base">Comment expliquer simplement le rôle de la dopamine dans le piège de la dépendance ?</p>
+            </div>
+            <span class="debate-icon text-xs font-bold uppercase tracking-wider text-[#6E5E50] shrink-0">Piste de réponse ↓</span>
+          </button>
+          <div class="debate-answer hidden px-5 pb-5 pt-3 text-sm text-[#333333] border-t border-[#D8D5CD] bg-[#F7F6F2]">
+            <p><strong>Piste pour l'oral :</strong> La dopamine est le messager chimique naturel du plaisir et de la motivation. La drogue en libère une quantité artificielle énorme, ce qui dérègle le cerveau : il devient insensible aux joies normales et exige des doses toujours plus fortes (accoutumance rapide).</p>
+          </div>
+        </div>
+
+        <div class="bg-[#FFFFFF] rounded-xl border border-[#D8D5CD] overflow-hidden">
+          <button type="button" class="debate-toggle w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[#F7F6F2] transition-colors">
+            <div class="flex items-center gap-3.5">
+              <span class="font-display text-lg font-bold text-[#8C7A6B]">Q2</span>
+              <p class="font-bold text-[#121212] text-sm sm:text-base">Quelles sont les trois clés de la prévention pour résister à la pression du groupe ?</p>
+            </div>
+            <span class="debate-icon text-xs font-bold uppercase tracking-wider text-[#6E5E50] shrink-0">Piste de réponse ↓</span>
+          </button>
+          <div class="debate-answer hidden px-5 pb-5 pt-3 text-sm text-[#333333] border-t border-[#D8D5CD] bg-[#F7F6F2]">
+            <p><strong>Piste pour l'oral :</strong> Comme le montre l'Axe 4, il faut : 1) savoir dire non fermement face à la pression, 2) s'entourer de personnes positives qui respectent nos choix, et 3) pratiquer le sport, l'art ou des loisirs sains pour nourrir son équilibre personnel.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#FFFFFF] rounded-xl border border-[#D8D5CD] overflow-hidden">
+          <button type="button" class="debate-toggle w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[#F7F6F2] transition-colors">
+            <div class="flex items-center gap-3.5">
+              <span class="font-display text-lg font-bold text-[#8C7A6B]">Q3</span>
+              <p class="font-bold text-[#121212] text-sm sm:text-base">Pourquoi dit-on que « demander de l'aide est un acte de courage » ?</p>
+            </div>
+            <span class="debate-icon text-xs font-bold uppercase tracking-wider text-[#6E5E50] shrink-0">Piste de réponse ↓</span>
+          </button>
+          <div class="debate-answer hidden px-5 pb-5 pt-3 text-sm text-[#333333] border-t border-[#D8D5CD] bg-[#F7F6F2]">
+            <p><strong>Piste pour l'oral :</strong> Parce que le silence et l'isolement renforcent l'addiction. Oser parler à un proche, à un médecin ou contacter un centre d'écoute anonyme demande de surmonter la honte pour reprendre le contrôle de sa vie.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Interactive "Notes & Questions de la Classe" Board -->
+      <div class="bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-[#D8D5CD] no-print">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h4 class="font-display text-xl uppercase font-bold text-[#121212]">Notes &amp; Questions de la Classe</h4>
+            <p class="text-xs sm:text-sm text-[#333333]">Ajoutez en direct les questions posées par vos camarades ou votre professeur pendant la soutenance.</p>
+          </div>
+          <span id="notes-count" class="px-3 py-1 rounded-md bg-[#EFECE6] text-[#121212] text-xs font-bold">1 note</span>
+        </div>
+
+        <form id="class-note-form" class="flex flex-col sm:flex-row gap-2.5 mb-5">
+          <input id="class-note-input" type="text" required placeholder="Écrire une question ou remarque de la classe..."
+            class="flex-1 px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" />
+          <button type="submit"
+            class="px-5 py-3 rounded-xl bg-[#121212] hover:bg-[#8C7A6B] text-[#FFFFFF] font-display uppercase tracking-wider text-sm transition-colors shrink-0">
+            + Ajouter
+          </button>
+        </form>
+
+        <ul id="class-notes-list" class="space-y-2.5">
+          <li class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm">
+            <span class="text-[#121212]"><strong>Question exemple :</strong> Quel rôle les réseaux sociaux peuvent-ils jouer dans la sensibilisation des jeunes ?</span>
+            <button type="button" class="delete-note-btn text-xs font-bold uppercase text-[#6E5E50] hover:text-[#121212] shrink-0">Supprimer</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#121212] text-[#A69586] py-8 px-4 text-center text-xs border-t border-white/10">
+    <p class="font-display text-base uppercase tracking-widest text-[#FFFFFF]">BRISER LE SILENCE : DIRE NON AUX DROGUES</p>
+    <p class="mt-1">SENSIBILISATION ET PRÉVENTION DES ADDICTIONS • Exposé Scolaire — Programme Marocain</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 7. CUSTOMIZE COVER PAGE MODAL ("PERSONNALISER")                       -->
+  <!-- ===================================================================== -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#121212]/80 backdrop-blur-sm p-4">
+    <div class="bg-[#FFFFFF] text-[#121212] w-full max-w-lg rounded-2xl border border-[#121212] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      
+      <div class="px-6 py-4 bg-[#121212] text-[#FFFFFF] flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-[#A69586] font-bold">Page de Garde</p>
+          <h3 class="font-display text-xl uppercase font-bold">Personnaliser l'Exposé</h3>
+        </div>
+        <button id="btn-close-customize" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-[#F7F6F2]">
+          ✕
+        </button>
+      </div>
+
+      <form id="customize-form" class="p-6 space-y-3.5 overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1">Titre Principal</label>
+          <input id="input-title" type="text" value="BRISER LE SILENCE"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1">Sous-titre</label>
+          <input id="input-subtitle" type="text" value="DIRE NON AUX DROGUES"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1">Élève(s)</label>
+            <input id="input-student" type="text" value="Salma El Amrani & Youssef Bennani"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1">Professeur(e)</label>
+            <input id="input-teacher" type="text" value="Prof. Nadia Chraïbi"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1">Classe / Niveau</label>
+            <input id="input-class" type="text" value="3ème Année Collège / Tronc Commun"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1">Année Scolaire</label>
+            <input id="input-year" type="text" value="2026–2027"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#121212] mb-1">Établissement</label>
+          <input id="input-school" type="text" value="Lycée Qualifiant / Collège Ibn Battouta — Tanger"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm focus:outline-none focus:border-[#121212]" />
+        </div>
+
+        <div class="pt-3 flex items-center justify-between gap-2 border-t border-[#D8D5CD]">
+          <button id="btn-reset-customize" type="button" class="text-xs font-bold uppercase text-[#6E5E50] hover:text-[#121212]">
+            Réinitialiser
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btn-cancel-customize" type="button" class="px-4 py-2 rounded-xl bg-[#EFECE6] text-xs font-bold uppercase">
+              Annuler
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#121212] hover:bg-[#8C7A6B] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider">
+              Enregistrer
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SELF-CONTAINED JAVASCRIPT (SANDBOX-SAFE & VERIFIED)                -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_KEY = 'expose_briser_silence_maroc_2026';
+
+      function safeGetStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) {}
+      }
+      function safeRemoveStorage(key) {
+        try { window.localStorage.removeItem(key); } catch (e) {}
+      }
+
+      // -------------------------------------------------------------------
+      // 1. CLASSROOM MODE & PRINT BUTTON
+      // -------------------------------------------------------------------
+      const btnClassroom = document.getElementById('btn-classroom-mode');
+      const classroomLabel = document.getElementById('classroom-mode-label');
+      if (btnClassroom) {
+        btnClassroom.addEventListener('click', function () {
+          const isClassroom = document.documentElement.classList.toggle('classroom-mode');
+          btnClassroom.classList.toggle('bg-[#8C7A6B]', isClassroom);
+          if (classroomLabel) {
+            classroomLabel.textContent = isClassroom ? 'Mode Normal' : 'Mode Classe';
+          }
+        });
+      }
+
+      const btnPrint = document.getElementById('btn-print');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 2. CUSTOMIZE MODAL ("PERSONNALISER")
+      // -------------------------------------------------------------------
+      const modal = document.getElementById('customize-modal');
+      const btnOpen = document.getElementById('btn-open-customize');
+      const btnClose = document.getElementById('btn-close-customize');
+      const btnCancel = document.getElementById('btn-cancel-customize');
+      const btnReset = document.getElementById('btn-reset-customize');
+      const customizeForm = document.getElementById('customize-form');
+
+      function openModal() {
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function applyCoverData(data) {
+        if (!data) return;
+        if (data.title) {
+          document.getElementById('display-title').textContent = data.title;
+          document.getElementById('nav-project-title').textContent = data.title;
+          document.getElementById('input-title').value = data.title;
+        }
+        if (data.subtitle) {
+          document.getElementById('display-subtitle').textContent = data.subtitle;
+          document.getElementById('input-subtitle').value = data.subtitle;
+        }
+        if (data.student) {
+          document.getElementById('display-student').textContent = data.student;
+          document.getElementById('input-student').value = data.student;
+        }
+        if (data.teacher) {
+          document.getElementById('display-teacher').textContent = data.teacher;
+          document.getElementById('input-teacher').value = data.teacher;
+        }
+        if (data.classLevel) {
+          document.getElementById('display-class').textContent = data.classLevel;
+          document.getElementById('input-class').value = data.classLevel;
+        }
+        if (data.year) {
+          document.getElementById('display-year').textContent = data.year;
+          document.getElementById('input-year').value = data.year;
+        }
+        if (data.school) {
+          document.getElementById('display-school').textContent = data.school;
+          document.getElementById('input-school').value = data.school;
+        }
+      }
+
+      if (btnOpen) btnOpen.addEventListener('click', openModal);
+      if (btnClose) btnClose.addEventListener('click', closeModal);
+      if (btnCancel) btnCancel.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      if (customizeForm) {
+        customizeForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const payload = {
+            title: document.getElementById('input-title').value.trim(),
+            subtitle: document.getElementById('input-subtitle').value.trim(),
+            student: document.getElementById('input-student').value.trim(),
+            teacher: document.getElementById('input-teacher').value.trim(),
+            classLevel: document.getElementById('input-class').value.trim(),
+            year: document.getElementById('input-year').value.trim(),
+            school: document.getElementById('input-school').value.trim()
+          };
+          applyCoverData(payload);
+          safeSetStorage(STORAGE_KEY, JSON.stringify(payload));
+          closeModal();
+        });
+      }
+
+      if (btnReset) {
+        btnReset.addEventListener('click', function () {
+          safeRemoveStorage(STORAGE_KEY);
+          window.location.reload();
+        });
+      }
+
+      const savedSettings = safeGetStorage(STORAGE_KEY);
+      if (savedSettings) {
+        try { applyCoverData(JSON.parse(savedSettings)); } catch (e) {}
+      }
+
+      // -------------------------------------------------------------------
+      // 3. INTERACTIVE 5-AXIS PRESENTATION EXPLORER (EXACT PPTX TEXT)
+      // -------------------------------------------------------------------
+      const axesSlides = [
+        {
+          num: '01',
+          badge: 'Mécanisme Cérébral',
+          title: '1. LE PIÈGE DE LA DÉPENDANCE',
+          explanation: "La dépendance s'installe lorsque la substance détourne le circuit naturel de la récompense dans le cerveau, transformant une prise occasionnelle en besoin irrépressible.",
+          motto: '« Ce qui commence comme un choix devient rapidement une chaîne invisible. »',
+          pedagogy: "Comprendre le dérèglement de la dopamine permet de démystifier l'illusion du contrôle face aux drogues.",
+          bullets: [
+            { main: 'Dérèglement du cerveau (dopamine)', detail: 'Saturation artificielle des récepteurs neuronaux qui écrase les plaisirs naturels.' },
+            { main: 'Accoutumance rapide', detail: 'Le cerveau exige des doses de plus en plus élevées pour obtenir le même effet.' },
+            { main: 'Perte de contrôle progressive', detail: 'Apparition du manque physique et psychique qui enferme la personne dans la répétition.' }
+          ],
+          svg: '<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><circle cx="90" cy="70" r="46" stroke="#8C7A6B" stroke-width="2" stroke-dasharray="6 4"/><circle cx="90" cy="70" r="28" stroke="#FFFFFF" stroke-width="2.5"/><path d="M55 70 H125 M90 35 V105" stroke="#8C7A6B" stroke-width="1.5"/><circle cx="90" cy="70" r="8" fill="#FFFFFF"/></svg>'
+        },
+        {
+          num: '02',
+          badge: 'Dangers Vitaux',
+          title: '2. RISQUES POUR LA SANTÉ',
+          explanation: "Les substances psychoactives attaquent simultanément les organes vitaux et fragilisent durablement l'équilibre psychologique des jeunes.",
+          motto: '« Chaque consommation expose le corps et l’esprit à des séquelles parfois irréversibles. »',
+          pedagogy: "Le cerveau humain poursuit sa maturation jusqu'à 25 ans, ce qui rend les adolescents particulièrement vulnérables.",
+          bullets: [
+            { main: 'TROUBLES CARDIAQUES ET LÉSIONS CÉRÉBRALES', detail: 'Accélération brutale du rythme cardiaque, hypertension et atteintes neurologiques durables.' },
+            { main: 'ANXIÉTÉ, DÉPRESSION, PARANOÏA', detail: 'Crises d’angoisse aiguës, perte de motivation, troubles psychiques sévères.' },
+            { main: 'RISQUE DE SURDOSE', detail: 'Intoxication aiguë pouvant entraîner un arrêt respiratoire ou cardiaque mortel.' }
+          ],
+          svg: '<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><polyline points="15,75 50,75 65,35 85,110 102,55 118,75 165,75" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="110" r="5" fill="#8C7A6B"/></svg>'
+        },
+        {
+          num: '03',
+          badge: 'Conséquences Sociales',
+          title: '3. IMPACT SUR LA VIE',
+          explanation: "Au-delà de l'organisme, l'addiction détruit progressivement les liens familiaux, la réussite scolaire et l'insertion citoyenne.",
+          motto: '« L’isolement nourrit le silence, et le silence aggrave la chute. »',
+          pedagogy: "Préserver le dialogue familial et la régularité scolaire constitue un rempart indispensable.",
+          bullets: [
+            { main: 'Isolement familial et social', detail: 'Rupture de confiance avec les proches, repli sur soi et perte des amitiés sincères.' },
+            { main: 'Échec scolaire ou professionnel', detail: 'Chute de la concentration, absentéisme et abandon des projets d’avenir.' },
+            { main: 'Problèmes financiers et juridiques', detail: 'Endettement et infractions sévèrement sanctionnées par la loi.' }
+          ],
+          svg: '<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><rect x="35" y="25" width="45" height="90" rx="6" stroke="#8C7A6B" stroke-width="2"/><rect x="100" y="25" width="45" height="90" rx="6" stroke="#FFFFFF" stroke-width="2"/><line x1="90" y1="18" x2="90" y2="122" stroke="#8C7A6B" stroke-width="2" stroke-dasharray="4 4"/></svg>'
+        },
+        {
+          num: '04',
+          badge: 'Bouclier & Résilience',
+          title: '4. PRÉVENTION ET REFUS',
+          explanation: "La meilleure protection repose sur l'affirmation de soi, le choix d'un entourage bienveillant et l'épanouissement dans des activités constructives.",
+          motto: '« Dire non aux drogues, c’est dire oui à sa liberté et à son avenir. »',
+          pedagogy: "Le sport, l'art et la culture stimulent naturellement la dopamine sans aucun danger pour la santé.",
+          bullets: [
+            { main: 'Savoir dire non face à la pression', detail: 'Affirmer son refus avec calme et assurance sans céder à l’influence du groupe.' },
+            { main: "S'entourer de personnes positives", detail: 'Privilégier des amis qui respectent nos valeurs et encouragent notre réussite.' },
+            { main: 'Pratiquer sport, art ou loisirs sains', detail: 'Canaliser son énergie dans le sport, la musique, la lecture ou le bénévolat.' }
+          ],
+          svg: '<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><path d="M90 20 L140 42 V78 C140 105 118 122 90 130 C62 122 40 105 40 78 V42 L90 20 Z" stroke="#FFFFFF" stroke-width="2.5"/><polyline points="70,74 84,88 112,60" stroke="#8C7A6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        {
+          num: '05',
+          badge: 'Solidarité & Courage',
+          title: '5. SE FAIRE AIDER',
+          explanation: "Sortir du silence est la première étape vers la libération : des proches bienveillants et des professionnels spécialisés sont là pour écouter et accompagner.",
+          motto: "DEMANDER DE L'AIDE EST UN ACTE DE COURAGE",
+          pedagogy: "Aucun jeune ne doit rester seul face à l'addiction : parler à un adulte ou à un médecin sauve des vies.",
+          bullets: [
+            { main: 'Parler à un proche ou un médecin', detail: 'Se confier à un parent, un enseignant de confiance ou au médecin scolaire.' },
+            { main: "Contacter un centre d'écoute anonyme", detail: 'Bénéficier d’une écoute gratuite, confidentielle et sans jugement.' },
+            { main: "DEMANDER DE L'AIDE EST UN ACTE DE COURAGE", detail: 'Reconnaître qu’on a besoin de soutien est la preuve d’une grande force morale.' }
+          ],
+          svg: '<svg viewBox="0 0 180 140" class="w-44 h-auto" fill="none"><path d="M90 22 L104 115 H76 L90 22 Z" fill="#FFFFFF"/><rect x="82" y="16" width="16" height="10" rx="2" fill="#8C7A6B"/><path d="M108 21 L155 10 M108 21 L155 32" stroke="#8C7A6B" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="115" x2="150" y2="115" stroke="#FFFFFF" stroke-width="2.5"/></svg>'
+        }
+      ];
+
+      let currentAxisIndex = 0;
+
+      function renderAxisSlide(index) {
+        currentAxisIndex = (index + axesSlides.length) % axesSlides.length;
+        const slide = axesSlides[currentAxisIndex];
+
+        document.getElementById('stage-num').textContent = slide.num;
+        document.getElementById('stage-badge').textContent = slide.badge;
+        document.getElementById('stage-title').textContent = slide.title;
+        document.getElementById('stage-explanation').textContent = slide.explanation;
+        document.getElementById('stage-motto').textContent = slide.motto;
+        document.getElementById('stage-pedagogy').textContent = slide.pedagogy;
+        document.getElementById('stage-svg').innerHTML = slide.svg;
+        document.getElementById('axis-counter').textContent = slide.num + ' / 05';
+
+        const bulletsContainer = document.getElementById('stage-bullets');
+        bulletsContainer.innerHTML = slide.bullets.map(function (b) {
+          return '<li class="flex items-start gap-3 p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD]">' +
+            '<span class="w-6 h-6 rounded-md bg-[#121212] text-[#FFFFFF] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">•</span>' +
+            '<div><strong class="text-[#121212] block text-sm sm:text-base">' + b.main + '</strong>' +
+            '<span class="text-xs sm:text-sm text-[#444444]">' + b.detail + '</span></div>' +
+            '</li>';
+        }).join('');
+
+        document.querySelectorAll('.axis-tab-btn').forEach(function (tab, idx) {
+          tab.classList.toggle('active', idx === currentAxisIndex);
+        });
+      }
+
+      document.querySelectorAll('.axis-tab-btn').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderAxisSlide(parseInt(tab.getAttribute('data-axis'), 10));
+        });
+      });
+
+      document.querySelectorAll('.jump-axis-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = parseInt(btn.getAttribute('data-jump-axis'), 10);
+          renderAxisSlide(idx);
+          const target = document.getElementById('les-5-axes');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('btn-prev-axis').addEventListener('click', function () {
+        renderAxisSlide(currentAxisIndex - 1);
+      });
+      document.getElementById('btn-next-axis').addEventListener('click', function () {
+        renderAxisSlide(currentAxisIndex + 1);
+      });
+
+      // Keyboard Left / Right arrow support when not typing in an input
+      document.addEventListener('keydown', function (e) {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') renderAxisSlide(currentAxisIndex + 1);
+        if (e.key === 'ArrowLeft') renderAxisSlide(currentAxisIndex - 1);
+      });
+
+      renderAxisSlide(0);
+
+      // -------------------------------------------------------------------
+      // 4. ATELIER 1: CYCLE DE LA DOPAMINE & ACCOUTUMANCE
+      // -------------------------------------------------------------------
+      const dopamineData = [
+        {
+          tag: 'Phase 1 / 4 • Illusion de liberté',
+          title: '1. Prise initiale : l’illusion du « juste une fois »',
+          desc: "La consommation débute souvent par curiosité ou sous l'influence d'un groupe. L'individu pense garder le contrôle total sur ses choix, ignorant la réaction chimique immédiate déclenchée dans son cerveau.",
+          dopamine: '35%',
+          tolerance: '20%',
+          control: '75%'
+        },
+        {
+          tag: 'Phase 2 / 4 • Dérèglement du cerveau (dopamine)',
+          title: '2. Pic artificiel de dopamine',
+          desc: "La substance libère une quantité massive et artificielle de dopamine. En réaction, le cerveau réduit sa sensibilité naturelle : les plaisirs quotidiens (sport, réussite, amitié) paraissent soudain fades.",
+          dopamine: '95%',
+          tolerance: '45%',
+          control: '50%'
+        },
+        {
+          tag: 'Phase 3 / 4 • Accoutumance rapide',
+          title: '3. Accoutumance rapide (tolérance)',
+          desc: "Pour retrouver le même effet, le cerveau exige des doses de plus en plus rapprochées et importantes. Le piège biologique se referme rapidement.",
+          dopamine: '80%',
+          tolerance: '80%',
+          control: '25%'
+        },
+        {
+          tag: 'Phase 4 / 4 • Perte de contrôle progressive',
+          title: '4. Perte de contrôle progressive',
+          desc: "L'arrêt provoque anxiété, irritabilité et souffrance. La consommation n'est plus un choix mais une contrainte dictée par le manque — d'où l'importance vitale de se faire aider.",
+          dopamine: '20%',
+          tolerance: '98%',
+          control: '8%'
+        }
+      ];
+
+      document.querySelectorAll('.dopamine-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const stepIdx = parseInt(btn.getAttribute('data-step'), 10);
+          const item = dopamineData[stepIdx];
+          if (!item) return;
+
+          document.querySelectorAll('.dopamine-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-[#121212]', active);
+            b.classList.toggle('text-[#FFFFFF]', active);
+            b.classList.toggle('bg-[#F7F6F2]', !active);
+            b.classList.toggle('text-[#121212]', !active);
+          });
+
+          document.getElementById('dopamine-tag').textContent = item.tag;
+          document.getElementById('dopamine-title').textContent = item.title;
+          document.getElementById('dopamine-desc').textContent = item.desc;
+          document.getElementById('gauge-dopamine').style.width = item.dopamine;
+          document.getElementById('gauge-dopamine-val').textContent = item.dopamine;
+          document.getElementById('gauge-tolerance').style.width = item.tolerance;
+          document.getElementById('gauge-tolerance-val').textContent = item.tolerance;
+          document.getElementById('gauge-control').style.width = item.control;
+          document.getElementById('gauge-control-val').textContent = item.control;
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 5. ATELIER 2: EXPLORATEUR D'IMPACT (SANTÉ VS VIE SOCIALE)
+      // -------------------------------------------------------------------
+      const impactData = {
+        sante: [
+          {
+            title: 'TROUBLES CARDIAQUES ET LÉSIONS CÉRÉBRALES',
+            detail: 'Tachycardie aiguë, hypertension artérielle, accidents vasculaires et altération durable des neurones et de la mémoire.'
+          },
+          {
+            title: 'ANXIÉTÉ, DÉPRESSION, PARANOÏA',
+            detail: 'Dégradation sévère de la santé mentale, crises d’angoisse, perte d’élan vital et troubles de la perception.'
+          },
+          {
+            title: 'RISQUE DE SURDOSE',
+            detail: 'Détresse respiratoire ou arrêt cardiaque brutal pouvant survenir dès les premières prises.'
+          }
+        ],
+        vie: [
+          {
+            title: 'Isolement familial et social',
+            detail: 'Rupture du dialogue avec les parents, perte de confiance et éloignement des amis positifs.'
+          },
+          {
+            title: 'Échec scolaire ou professionnel',
+            detail: 'Baisse de l’attention en classe, absentéisme répété et abandon des études ou des projets d’avenir.'
+          },
+          {
+            title: 'Problèmes financiers et juridiques',
+            detail: 'Endettement rapide, comportements à risque et sanctions pénales graves prévues par la loi.'
+          }
+        ]
+      };
+
+      function renderImpactCards(mode) {
+        const list = impactData[mode] || impactData.sante;
+        const container = document.getElementById('impact-cards-container');
+        container.innerHTML = list.map(function (c) {
+          return '<div class="p-4 rounded-xl bg-[#1D1D1D] border border-white/15">' +
+            '<h4 class="font-display text-base uppercase font-bold text-[#FFFFFF] mb-1">' + c.title + '</h4>' +
+            '<p class="text-xs sm:text-sm text-[#D8CFC6] leading-relaxed">' + c.detail + '</p>' +
+            '</div>';
+        }).join('');
+      }
+
+      document.querySelectorAll('.impact-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-impact');
+          document.querySelectorAll('.impact-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-[#FFFFFF]', active);
+            b.classList.toggle('text-[#121212]', active);
+            b.classList.toggle('bg-[#1F1F1F]', !active);
+            b.classList.toggle('text-[#D8CFC6]', !active);
+          });
+          renderImpactCards(mode);
+        });
+      });
+
+      renderImpactCards('sante');
+
+      // -------------------------------------------------------------------
+      // 6. ATELIER 3: SAVOIR DIRE NON FACE À LA PRESSION
+      // -------------------------------------------------------------------
+      const scenariosData = [
+        {
+          trap: 'Minimisation du risque (« juste une fois »)',
+          reply: '« Non merci, je sais exactement ce que je veux pour ma santé et je n’ai besoin d’aucune substance. »',
+          action: 'Réflexe protecteur : Maintenir un contact visuel assuré, dire « non » sans hésiter et rejoindre un entourage positif.'
+        },
+        {
+          trap: 'Conformisme et pression du groupe (« tout le monde le fait »)',
+          reply: '« Chacun fait ses choix, et le mien est de rester libre et lucide. »',
+          action: 'Réflexe protecteur : Se rappeler que la majorité des jeunes ne consomment pas de drogues et s’appuyer sur des amis positifs.'
+        },
+        {
+          trap: 'Fausse solution au stress (« oublier tes problèmes »)',
+          reply: '« La drogue aggrave les problèmes au lieu de les résoudre. Je préfère le sport ou en parler à un proche. »',
+          action: 'Réflexe protecteur : Pratiquer sport, art ou loisirs sains et demander de l’aide en cas de difficulté.'
+        }
+      ];
+
+      document.querySelectorAll('.scenario-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = parseInt(btn.getAttribute('data-scenario'), 10);
+          const item = scenariosData[idx];
+          if (!item) return;
+
+          document.querySelectorAll('.scenario-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-[#121212]', active);
+            b.classList.toggle('text-[#FFFFFF]', active);
+            b.classList.toggle('bg-[#F7F6F2]', !active);
+            b.classList.toggle('text-[#121212]', !active);
+          });
+
+          document.getElementById('scenario-trap').textContent = item.trap;
+          document.getElementById('scenario-reply').textContent = item.reply;
+          document.getElementById('scenario-action').innerHTML = '<strong>' + item.action.split(':')[0] + ' :</strong>' + item.action.split(':').slice(1).join(':');
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 7. DEBATE ACCORDION & LIVE CLASS NOTES BOARD
+      // -------------------------------------------------------------------
+      document.querySelectorAll('.debate-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const answer = btn.parentElement.querySelector('.debate-answer');
+          const icon = btn.querySelector('.debate-icon');
+          const isHidden = answer.classList.toggle('hidden');
+          if (icon) icon.textContent = isHidden ? 'Piste de réponse ↓' : 'Masquer ↑';
+        });
+      });
+
+      const noteForm = document.getElementById('class-note-form');
+      const noteInput = document.getElementById('class-note-input');
+      const notesList = document.getElementById('class-notes-list');
+      const notesCount = document.getElementById('notes-count');
+
+      function updateNotesCounter() {
+        if (!notesList || !notesCount) return;
+        const count = notesList.querySelectorAll('li').length;
+        notesCount.textContent = count + (count > 1 ? ' notes' : ' note');
+      }
+
+      if (noteForm && noteInput && notesList) {
+        noteForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const text = noteInput.value.trim();
+          if (!text) return;
+
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D5CD] text-sm';
+
+          const span = document.createElement('span');
+          span.className = 'text-[#121212]';
+          const strong = document.createElement('strong');
+          strong.textContent = 'Question en classe : ';
+          span.appendChild(strong);
+          span.appendChild(document.createTextNode(text));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'delete-note-btn text-xs font-bold uppercase text-[#6E5E50] hover:text-[#121212] shrink-0';
+          delBtn.textContent = 'Supprimer';
+
+          li.appendChild(span);
+          li.appendChild(delBtn);
+          notesList.appendChild(li);
+
+          noteInput.value = '';
+          updateNotesCounter();
+        });
+
+        notesList.addEventListener('click', function (e) {
+          if (e.target && e.target.classList.contains('delete-note-btn')) {
+            const li = e.target.closest('li');
+            if (li) {
+              li.remove();
+              updateNotesCounter();
+            }
+          }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 8. SUBTLE SCROLL REVEAL ANIMATION (WITH SAFETY FALLBACK)
+      // -------------------------------------------------------------------
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              entry.target.classList.remove('reveal-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal-section').forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
